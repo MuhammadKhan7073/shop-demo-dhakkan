@@ -117,7 +117,7 @@ function refresh(announce) {
   ['#barTotal', '#sheetTotal', '#counterTotal'].forEach(s => { $(s).textContent = total; });
   // a demo has no number: WhatsApp then lets you choose who gets it
   if (SHOP.whatsapp || SHOP.demo) { $('#send').href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(message())}`; $('#send').hidden = false; }
-  if (announce) { clearTimeout(liveT); liveT = setTimeout(() => { $('#live').textContent = `${word('picked', { n })}, ${word('total')} ${total}`; }, 600); }
+  if (announce) { clearTimeout(liveT); liveT = setTimeout(() => { $('#live').textContent = `${word('picked', { n })}${lang === 'ur' ? '،' : ','} ${word('total')} ${total}`; }, 600); }
 }
 $('#showList').addEventListener('click', () => sheet.showModal());
 $('#toCounter').addEventListener('click', () => { sheet.close(); counter.showModal(); });
@@ -157,7 +157,7 @@ function buildOrder() {
       const li = el('li', 'dish'), b = el('button', 'row'), pic = el('img'), words = el('span', 'row-words'); li.dataset.id = b.dataset.id = i.id; b.type = 'button';
       pic.src = `assets/${i.photo}.webp`; pic.alt = ''; pic.width = pic.height = 340; pic.loading = 'lazy'; pic.decoding = 'async';
       words.append(el('span', 'row-name', say(i.name)), el('span', 'row-price', money(i.price)));
-      b.append(pic, words); b.setAttribute('aria-label', `${word('add')}: ${say(i.name)}, ${money(i.price)}`);
+      b.append(pic, words); b.setAttribute('aria-label', `${word('add')}: ${say(i.name)}${lang === 'ur' ? '،' : ','} ${money(i.price)}`);
       b.addEventListener('click', () => changeBy(i.id, 1));
       li.append(b, stepper(i)); ul.append(li);
     });
@@ -216,7 +216,7 @@ function orderList(ul, edit) {
   const at = document.activeElement, key = ul.contains(at) ? [at.closest('li').dataset.id, at.classList.contains('more') ? '.more' : '.less'] : null;
   ul.replaceChildren(...chosen().map(i => {
     const li = el('li'); li.dataset.id = i.id;
-    li.append(el('span', '', edit ? say(i.name) : `${many(i.id)} x ${say(i.name)}`)); if (edit) { li.append(stepper(i, 'in-list')); li.querySelector('.more').disabled = many(i.id) >= ORDER.most; }
+    li.append(el('span', '', edit ? say(i.name) : `${many(i.id)} x ${lang === 'ur' ? '\u00a0' : ''}${say(i.name)}`)); if (edit) { li.append(stepper(i, 'in-list')); li.querySelector('.more').disabled = many(i.id) >= ORDER.most; }
     li.append(el('strong', '', money(i.price * many(i.id)))); return li;
   }));
   if (key) { const b = ul.querySelector(`[data-id="${key[0]}"] ${key[1]}`); if (b) b.focus(); }
